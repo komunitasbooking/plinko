@@ -14,12 +14,13 @@
     </style>
 </head>
 <body>
-
-    <!-- URL Aplikasi GAS Anda -->
-    <iframe src="https://script.google.com/macros/s/AKfycbz25Y4fQVlp6yiVDVKAIRF_aI_IHZE83NdTCYMklLByfXAuIn-ZLgUSBS129-0URIoa/exec"></iframe>
-
+    <iframe id="plinkoFrame"></iframe>
     <script>
-        // Mendaftarkan File Service Worker Resmi
+        const sessionId = localStorage.getItem("sessionId") || "";
+        const baseUrl = "https://script.google.com/macros/s/AKfycbz25Y4fQVlp6yiVDVKAIRF_aI_IHZE83NdTCYMklLByfXAuIn-ZLgUSBS129-0URIoa/exec";
+        const url = sessionId ? baseUrl + "?sessionId=" + encodeURIComponent(sessionId) : baseUrl;
+        document.getElementById("plinkoFrame").src = url;
+
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register('sw.js')
             .then(() => console.log("Service Worker Terdaftar!"))
